@@ -4,6 +4,9 @@
 #   30 June, 2026 - E M Thornber
 #   Created
 #
+#	15 December, 2026 - E M Thornber
+#	Added RPM package target
+#
 #	Copyright (c) 2026 Model Electronics Railway Group Ltd
 ################################################################################
 
@@ -20,10 +23,15 @@ TS=`date "+%y%m%d-%H%M"`
 
 EPMARGS := -nsm -vv --output-dir $(LDIR) appname=${APPNAME} version=${VERSION} $(APPNAME)
 
-all: deb
+all:
 
-.PHONY: all deb
+.PHONY: all deb rpm
 
 deb:
+	$(RM) $(LDIR)/$@-*.log
+	$(EPM) -a all -f $@ ${EPMARGS} $(APPPKG) 2>&1 | tee $(LDIR)/$@-$(TS).log
+
+
+rpm:
 	$(RM) $(LDIR)/$@-*.log
 	$(EPM) -a all -f $@ ${EPMARGS} $(APPPKG) 2>&1 | tee $(LDIR)/$@-$(TS).log

@@ -21,15 +21,18 @@ RM=/bin/rm -f
 TAR=/usr/bin/tar
 TS=`date "+%y%m%d-%H%M"`
 
-all: debian macos
+all:
 
-.PHONY: all debian macos src
+.PHONY: all debian macos redhat src
 
 debian : src
 	make -C ${WORKDIR} -f Linux/Makefile deb
 
 macos : src
 	make -C ${WORKDIR} -f MacOS/Makefile macos
+
+redhat : src
+	make -C ${WORKDIR} -f Linux/Makefile rpm
 
 src:
 	( cd ${WORKDIR} && sed -e "s/|appdir|/${APPDIR}/g" excluded_files.txt.in > excluded_files.txt )
